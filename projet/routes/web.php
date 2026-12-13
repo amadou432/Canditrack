@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ApplicationController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -40,3 +41,7 @@ Route::get('/candidature/{id}', function (string $id) use ($application) {
 
     abort(404);
 })->whereNumber('id')->name('application.show');
+
+Route::resource('candidatures', ApplicationController::class)
+    ->parameters(['candidatures' => 'application'])
+    ->names('applications');

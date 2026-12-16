@@ -23,9 +23,6 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/deconnexion', [AuthController::class, 'logout'])->name('logout');
 
-    Route::get('/candidature', [ApplicationController::class, 'index'])->name('application.index');
-    Route::get('/candidature/{application}', [ApplicationController::class, 'show'])->name('application.show');
-
     Route::resource('candidatures', ApplicationController::class)
         ->parameters(['candidatures' => 'application'])
         ->names('applications');

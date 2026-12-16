@@ -1,5 +1,5 @@
 <x-layout title="Nouvelle candidature">
-    <a href="{{ route('application.index') }}" class="text-indigo-700 hover:underline">
+    <a href="{{ route('applications.index') }}" class="text-indigo-700 hover:underline">
         ← Retour aux candidatures
     </a>
     <h1 class="mt-4 text-3xl font-bold">Nouvelle candidature</h1>

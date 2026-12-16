@@ -4,7 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use App\Models\Application;
+use App\Models\User;
 
 class ApplicationSeeder extends Seeder
 {
@@ -59,9 +59,16 @@ class ApplicationSeeder extends Seeder
             'notes' => null,
             ],
         ];
+        
+        $user = User::updateOrCreate(
+            ['email' => 'franck@test.com'],
+            ['name' => 'Franck le boeuf', 'password' => 'carglass']
+        );
+
+
 
         foreach ($applications as $application) {
-            Application::query()->whereNull('user_id')->updateOrCreate(
+           $user->applications()->updateOrCreate(
                 ['company' => $application['company'], 'position' => $application['position']],
                 ['status'=> $application['status'], 'applied_at' => $application['applied_at'], 'notes' => $application['notes'], 'offer_url' => $application['offer_url'] ]
             );

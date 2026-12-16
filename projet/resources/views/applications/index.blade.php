@@ -23,7 +23,7 @@
                 Statut : {{ $statuses[$candidature->status] ?? $candidature->status }}
             </p>
 
-            <a href="{{ route('application.show', $candidature) }}"
+            <a href="{{ route('applications.show', $candidature) }}"
                class="mt-4 inline-block text-indigo-700 hover:underline">
                 Voir le détail
             </a>

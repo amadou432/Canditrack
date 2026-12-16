@@ -12,7 +12,7 @@ class ApplicationController extends Controller
 {
     public function index(Request $request): View
     {
-        return view('application.index', [
+        return view('applications.index', [
             'applications' => $request->user()->applications()->latest('id')->get(),
             'statuses' => Application::STATUSES,
         ]);
@@ -30,13 +30,13 @@ class ApplicationController extends Controller
     {
         $application = $request->user()->applications()->create($this->validateApplication($request));
 
-        return redirect()->route('application.show', $application)
+        return redirect()->route('applications.show', $application)
             ->with('success', 'Candidature ajoutée !');
     }
 
     public function show(Request $request, string $application): View
     {
-        return view('application.show', [
+        return view('applications.show', [
             'candidature' => $this->findApplication($request, $application),
             'statuses' => Application::STATUSES,
         ]);
@@ -55,7 +55,7 @@ class ApplicationController extends Controller
         $candidature = $this->findApplication($request, $application);
         $candidature->update($this->validateApplication($request));
 
-        return redirect()->route('application.show', $candidature)
+        return redirect()->route('applications.show', $candidature)
             ->with('success', 'La candidature a bien été modifiée.');
     }
 
@@ -63,7 +63,7 @@ class ApplicationController extends Controller
     {
         $this->findApplication($request, $application)->delete();
 
-        return redirect()->route('application.index')
+        return redirect()->route('applications.index')
             ->with('success', 'La candidature a bien été supprimée.');
     }
 

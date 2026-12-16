@@ -16,13 +16,13 @@
             <span class="text-xl font-bold">CandiTrack</span>
 
             <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-                @if (request()->routeIs('application.*', 'applications.*', 'login', 'register'))
+                @if (request()->routeIs('applications.*', 'login', 'register'))
                     <a href="{{ route('home') }}" class="hover:underline">Accueil</a>
                 @endif
 
                 @auth
                     @if (request()->routeIs('home'))
-                        <a href="{{ route('application.index') }}" class="hover:underline">Mes candidatures</a>
+                        <a href="{{ route('applications.index') }}" class="hover:underline">Mes candidatures</a>
                     @endif
 
                     <form method="POST" action="{{ route('logout') }}">

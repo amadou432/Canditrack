@@ -31,7 +31,7 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('application.index'));
+        return redirect()->intended(route('applications.index'));
     }
 
     public function register(Request $request): RedirectResponse
@@ -69,7 +69,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->intended(route('application.index'));
+        return redirect()->intended(route('applications.index'));
     }
 
     public function logout(Request $request): RedirectResponse

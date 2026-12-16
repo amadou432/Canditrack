@@ -1,5 +1,5 @@
 <x-layout title="Modifier la candidature">
-    <a href="{{ route('application.show', $application) }}" class="text-indigo-700 hover:underline">
+    <a href="{{ route('applications.show', $application) }}" class="text-indigo-700 hover:underline">
         ← Retour à la fiche
     </a>
     <h1 class="mt-4 text-3xl font-bold">Modifier la candidature</h1>

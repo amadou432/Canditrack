@@ -1,5 +1,5 @@
 <x-layout :title="$candidature->company">
-    <a href="{{ route('application.index') }}" class="text-indigo-700 hover:underline">
+    <a href="{{ route('applications.index') }}" class="text-indigo-700 hover:underline">
         ← Retour aux candidatures
     </a>
 

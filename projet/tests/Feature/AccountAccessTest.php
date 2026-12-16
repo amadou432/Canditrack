@@ -9,7 +9,7 @@ uses(RefreshDatabase::class);
 
 test('a guest can register and log out', function () {
     $this->get(route('register'))->assertOk();
-    $this->get(route('application.index'))->assertRedirect(route('login'));
+    $this->get(route('applications.index'))->assertRedirect(route('login'));
 
     $this->post(route('register.store'), [
         'name' => 'Camille',
@@ -24,7 +24,7 @@ test('a guest can register and log out', function () {
         'email' => 'CAMILLE@example.test',
         'password' => 'mot-de-passe-de-test',
         'password_confirmation' => 'mot-de-passe-de-test',
-    ])->assertRedirect(route('application.index'));
+    ])->assertRedirect(route('applications.index'));
 
     $user = User::where('email', 'camille@example.test')->firstOrFail();
     expect(Hash::check('mot-de-passe-de-test', $user->password))->toBeTrue();
@@ -32,7 +32,7 @@ test('a guest can register and log out', function () {
 
     $this->post(route('logout'))->assertRedirect(route('home'));
     $this->assertGuest();
-    $this->get(route('application.index'))->assertRedirect(route('login'));
+    $this->get(route('applications.index'))->assertRedirect(route('login'));
 
     $this->post(route('register.store'), [
         'name' => 'Autre nom',
@@ -53,7 +53,7 @@ test('login rejects an invalid password and accepts a valid one', function () {
     $this->assertGuest();
 
     $this->post(route('login.store'), ['email' => $user->email, 'password' => 'mot-de-passe-de-test'])
-        ->assertRedirect(route('application.index'));
+        ->assertRedirect(route('applications.index'));
     $this->assertAuthenticatedAs($user);
 });
 
@@ -66,14 +66,14 @@ test('an account can manage only its own applications', function () {
         'status' => 'envoyee',
     ]);
 
-    $this->actingAs($other)->get(route('application.index'))->assertOk()->assertDontSee('Entreprise privée');
-    $this->get(route('application.show', $application))->assertNotFound();
+    $this->actingAs($other)->get(route('applications.index'))->assertOk()->assertDontSee('Entreprise privée');
+    $this->get(route('applications.show', $application))->assertNotFound();
     $this->get(route('applications.show', $application))->assertNotFound();
     $this->get(route('applications.edit', $application))->assertNotFound();
     $this->put(route('applications.update', $application))->assertNotFound();
     $this->delete(route('applications.destroy', $application))->assertNotFound();
 
-    $this->actingAs($owner)->get(route('application.show', $application))->assertOk()->assertSee('Entreprise privée');
+    $this->actingAs($owner)->get(route('applications.show', $application))->assertOk()->assertSee('Entreprise privée');
     $this->post(route('applications.store'), [
         'company' => 'Nouvelle entreprise',
         'position' => 'Développeur',
@@ -89,9 +89,9 @@ test('an account can manage only its own applications', function () {
         'company' => $created->company,
         'position' => $created->position,
         'status' => 'entretien',
-    ])->assertRedirect(route('application.show', $created));
+    ])->assertRedirect(route('applications.show', $created));
     expect($created->refresh()->status)->toBe('entretien');
 
-    $this->delete(route('applications.destroy', $created))->assertRedirect(route('application.index'));
-    $this->get(route('application.show', $created))->assertNotFound();
+    $this->delete(route('applications.destroy', $created))->assertRedirect(route('applications.index'));
+    $this->get(route('applications.show', $created))->assertNotFound();
 });

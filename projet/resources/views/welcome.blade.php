@@ -14,7 +14,7 @@
             vos prochaines étapes au même endroit.
         </p>
 
-        <a href="{{ route(auth()->check() ? 'application.index' : 'register') }}"
+        <a href="{{ route(auth()->check() ? 'applications.index' : 'register') }}"
            class="mt-8 inline-block rounded-lg bg-indigo-700 px-6 py-3 font-semibold text-white transition hover:bg-indigo-800">
             @auth
                 Voir mes candidatures →

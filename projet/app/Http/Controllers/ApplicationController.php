@@ -3,33 +3,72 @@
 namespace App\Http\Controllers;
 
 use App\Models\Application;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\View\View;
 
 class ApplicationController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(): View
     {
-        //
+        return view('application.index', [
+            'applications' => Application::query()->latest('id')->get(),
+            'statuses' => Application::STATUSES,
+        ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function create(): View
     {
-        return view('applications.create',['statuses' => Application::STATUSES]);   
+        return view('applications.create', [
+            'application' => new Application,
+            'statuses' => Application::STATUSES,
+        ]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
-        $validated = $request->validate([
+        $application = Application::create($this->validateApplication($request));
+
+        return redirect()->route('application.show', $application)
+            ->with('success', 'Candidature ajoutée !');
+    }
+
+    public function show(Application $application): View
+    {
+        return view('application.show', [
+            'candidature' => $application,
+            'statuses' => Application::STATUSES,
+        ]);
+    }
+
+    public function edit(Application $application): View
+    {
+        return view('applications.edit', [
+            'application' => $application,
+            'statuses' => Application::STATUSES,
+        ]);
+    }
+
+    public function update(Request $request, Application $application): RedirectResponse
+    {
+        $application->update($this->validateApplication($request));
+
+        return redirect()->route('application.show', $application)
+            ->with('success', 'La candidature a bien été modifiée.');
+    }
+
+    public function destroy(Application $application): RedirectResponse
+    {
+        $application->delete();
+
+        return redirect()->route('application.index')
+            ->with('success', 'La candidature a bien été supprimée.');
+    }
+
+    private function validateApplication(Request $request): array
+    {
+        return $request->validate([
             'company' => ['required', 'string', 'max:255'],
             'position' => ['required', 'string', 'max:255'],
             'status' => ['required', Rule::in(array_keys(Application::STATUSES))],
@@ -37,41 +76,5 @@ class ApplicationController extends Controller
             'offer_url' => ['nullable', 'url', 'max:2048'],
             'notes' => ['nullable', 'string', 'max:5000'],
         ]);
-
-        Application::create($validated);
-     
-        return redirect()->route('applications.create')->with('success', 'Candidature ajoutée !');
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Application $application)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Application $application)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Application $application)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Application $application)
-    {
-        //
     }
 }

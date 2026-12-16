@@ -22,6 +22,10 @@
     </header>
 
     <main class="mx-auto max-w-5xl px-6 py-10">
+        @if (session('success'))
+            <p role="status" class="mb-6 rounded bg-green-100 p-3 text-green-800">{{ session('success') }}</p>
+        @endif
+
         {{ $slot }}
     </main>
 

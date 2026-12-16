@@ -10,10 +10,10 @@ use Illuminate\View\View;
 
 class ApplicationController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
         return view('application.index', [
-            'applications' => Application::query()->latest('id')->get(),
+            'applications' => $request->user()->applications()->latest('id')->get(),
             'statuses' => Application::STATUSES,
         ]);
     }
@@ -28,42 +28,48 @@ class ApplicationController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $application = Application::create($this->validateApplication($request));
+        $application = $request->user()->applications()->create($this->validateApplication($request));
 
         return redirect()->route('application.show', $application)
             ->with('success', 'Candidature ajoutée !');
     }
 
-    public function show(Application $application): View
+    public function show(Request $request, string $application): View
     {
         return view('application.show', [
-            'candidature' => $application,
+            'candidature' => $this->findApplication($request, $application),
             'statuses' => Application::STATUSES,
         ]);
     }
 
-    public function edit(Application $application): View
+    public function edit(Request $request, string $application): View
     {
         return view('applications.edit', [
-            'application' => $application,
+            'application' => $this->findApplication($request, $application),
             'statuses' => Application::STATUSES,
         ]);
     }
 
-    public function update(Request $request, Application $application): RedirectResponse
+    public function update(Request $request, string $application): RedirectResponse
     {
-        $application->update($this->validateApplication($request));
+        $candidature = $this->findApplication($request, $application);
+        $candidature->update($this->validateApplication($request));
 
-        return redirect()->route('application.show', $application)
+        return redirect()->route('application.show', $candidature)
             ->with('success', 'La candidature a bien été modifiée.');
     }
 
-    public function destroy(Application $application): RedirectResponse
+    public function destroy(Request $request, string $application): RedirectResponse
     {
-        $application->delete();
+        $this->findApplication($request, $application)->delete();
 
         return redirect()->route('application.index')
             ->with('success', 'La candidature a bien été supprimée.');
+    }
+
+    private function findApplication(Request $request, string $id): Application
+    {
+        return $request->user()->applications()->findOrFail($id);
     }
 
     private function validateApplication(Request $request): array

@@ -11,7 +11,7 @@ class Application extends Model
     protected $fillable = ['company','position', 'status', 'applied_at', 'offer_url', 'notes'];
 
     protected function casts(): array {
-        return ['applied_at' => 'date'];
+        return ['applied_at' => 'date', 'user_id' => 'integer'];
     }
 
 }

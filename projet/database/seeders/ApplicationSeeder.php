@@ -61,7 +61,7 @@ class ApplicationSeeder extends Seeder
         ];
 
         foreach ($applications as $application) {
-            Application::updateOrCreate(
+            Application::query()->whereNull('user_id')->updateOrCreate(
                 ['company' => $application['company'], 'position' => $application['position']],
                 ['status'=> $application['status'], 'applied_at' => $application['applied_at'], 'notes' => $application['notes'], 'offer_url' => $application['offer_url'] ]
             );

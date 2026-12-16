@@ -12,12 +12,29 @@
 </head>
 <body class="min-h-screen bg-gray-100 text-gray-900">
     <header class="bg-indigo-700 text-white">
-        <nav class="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
+        <nav class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-6 py-5">
             <span class="text-xl font-bold">CandiTrack</span>
 
-            <a href="{{ route('application.index') }}" class="hover:underline">
-                Mes candidatures
-            </a>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+                @if (request()->routeIs('application.*', 'applications.*', 'login', 'register'))
+                    <a href="{{ route('home') }}" class="hover:underline">Accueil</a>
+                @endif
+
+                @auth
+                    @if (request()->routeIs('home'))
+                        <a href="{{ route('application.index') }}" class="hover:underline">Mes candidatures</a>
+                    @endif
+
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="cursor-pointer hover:underline">Se déconnecter</button>
+                    </form>
+                @else
+                    @if (request()->routeIs('home'))
+                        <a href="{{ route('login') }}" class="hover:underline">Se connecter</a>
+                    @endif
+                @endauth
+            </div>
         </nav>
     </header>
 
